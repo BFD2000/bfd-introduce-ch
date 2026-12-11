@@ -14,6 +14,25 @@
 
 .share-card{display:flex;align-items:center;justify-content:center;gap:15px;width:min(100%,400px);margin:14px auto 0;padding:14px 18px;background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 8px 24px #202c5a0b}.share-qr{display:block;width:104px;height:104px;flex:0 0 104px;padding:5px;border:1px solid #eceef5;border-radius:10px;background:#fff}.share-info{text-align:left;min-width:0}.share-info strong{display:block;color:var(--ink);font-size:14px;font-weight:800}.share-info p{margin:5px 0 0;color:var(--muted);font-size:11px;line-height:1.55}.share-link{display:inline-block;margin-top:8px;color:var(--blue);font-size:11px;font-weight:800;text-decoration:none;overflow-wrap:anywhere}.share-link:focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:3px}
 @media(max-width:360px){.share-card{gap:10px;padding:12px}.share-qr{width:92px;height:92px;flex-basis:92px}}
+
+.share-card{font:inherit;text-align:left;cursor:pointer;transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
+.share-card:hover{transform:translateY(-2px);border-color:#b5bee9;box-shadow:0 12px 28px #202c5a18}
+.share-card:active{transform:scale(.99)}
+.share-card:focus-visible{outline:3px solid var(--bright);outline-offset:3px}
+.share-caption{display:block;margin-top:5px;color:var(--muted);font-size:11px;line-height:1.55}
+.share-link{display:block;width:min(100%,400px);margin:7px auto 0;text-align:right}
+.qr-modal[hidden]{display:none!important}
+.qr-modal:not([hidden]){position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:20px max(18px,env(safe-area-inset-right)) 20px max(18px,env(safe-area-inset-left))}
+.qr-backdrop{position:absolute;inset:0;background:#111629b8;backdrop-filter:blur(3px)}
+.qr-dialog{position:relative;z-index:1;width:min(100%,430px);padding:36px 28px 27px;border:1px solid #e8eaf2;border-radius:26px;background:#fff;box-shadow:0 28px 90px #10162945;text-align:center}
+.qr-close{position:absolute;top:11px;right:12px;display:grid;place-items:center;width:40px;height:40px;border:0;border-radius:50%;background:#f1f3fa;color:#30364d;font:inherit;font-size:24px;line-height:1;cursor:pointer}
+.qr-close:focus-visible,.qr-fixed-link:focus-visible{outline:3px solid var(--bright);outline-offset:3px}
+.qr-dialog h2{margin:9px 0 0;font-size:clamp(22px,6vw,28px);font-weight:850;letter-spacing:-.04em}
+.qr-large{display:block;width:min(74vw,320px);height:auto;aspect-ratio:1;margin:22px auto 15px;padding:10px;border:1px solid var(--line);border-radius:18px;background:#fff}
+.qr-dialog p{margin:0;color:var(--muted);font-size:13px;line-height:1.6}
+.qr-fixed-link{display:inline-block;margin-top:14px;color:var(--blue);font-size:13px;font-weight:800;text-decoration:none}
+@media(max-width:380px){.qr-dialog{padding:36px 18px 22px}.qr-large{width:min(72vw,290px)}}
+@media(prefers-reduced-motion:reduce){.share-card{transition:none}}
 </style>
 </head>
 <body>
@@ -23,7 +42,7 @@
 <div><div class="card-area"><div class="card" id="business-card" role="group" tabindex="0" aria-label="명함 앞면. 빈 곳을 클릭하거나 Enter를 눌러 뒷면 보기.">
 <article class="face front" id="card-front" aria-label="명함 앞면"><div class="logo-lockup"><img src="../bfd-logo.svg" alt=""><div><strong>BFD</strong><span>Business Foundation Dream</span></div></div><div class="identity"><h1>아미르</h1><div class="roman">OSMONOV AMIR</div><div class="rule"><b>BFD Member</b><span>통합부</span></div><div class="contacts"><a class="contact instagram-contact" href="https://www.instagram.com/playmirkaa/" target="_blank" rel="noreferrer" aria-label="인스타그램 계정 열기"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.6" cy="6.6" r=".7" fill="currentColor" stroke="none"></circle></svg><span>@playmirkaa</span></a><a class="contact copy-contact" href="mailto:Osmonovamir82@gmail.com" data-copy="Osmonovamir82@gmail.com" aria-label="이메일 주소 복사"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="1.5"></rect><path d="m3.5 6 8.5 7 8.5-7"></path></svg><span>Osmonovamir82@gmail.com</span></a><a class="contact copy-contact" href="tel:01084182627" data-copy="010-8418-2627" aria-label="전화번호 복사"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.5 9.4 7l-1.8 2.2a15 15 0 0 0 7.2 7.2L17 14.6l3.5 2.8-.7 3.1c-.2.8-1 1.3-1.8 1.2C10.2 20.4 3.6 13.8 2.3 6c-.1-.8.4-1.6 1.2-1.8z"></path></svg><span>010-8418-2627</span></a><a class="contact map-contact" href="https://www.google.com/maps/search/?api=1&amp;query=%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C%20%EC%9A%A9%EC%82%B0%EA%B5%AC%20%EC%9B%90%ED%9A%A8%EB%A1%9C97%EA%B8%B8%2033-4" target="_blank" rel="noreferrer" aria-label="Google 지도에서 주소 열기"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"></path><circle cx="12" cy="10" r="2.5"></circle></svg><span>서울특별시 용산구 원효로97길 33-4</span></a></div></div></div></article>
 <article class="face back" id="card-back" aria-label="명함 뒷면"><div class="blue-panel"></div><img class="back-logo" src="../bfd-logo.svg" alt="BFD 심볼"><div class="footband"><a class="webmark website-link" href="https://bfd.kr" target="_blank" rel="noopener noreferrer" aria-label="BFD 동아리 홈페이지 열기"><span class="globe">◎</span><span>bfd.kr</span></a></div></article>
-</div></div><div class="controls"><button class="btn" id="flip" type="button" aria-pressed="false">앞·뒷면 뒤집기</button></div><div class="share-card" aria-label="명함 공유 QR 코드"><img class="share-qr" src="qr/amir.svg" alt="아미르 전자 명함 QR 코드"><div class="share-info"><strong>QR로 명함 공유</strong><p>카메라로 스캔하면 이 명함 페이지가 열립니다.</p><a class="share-link" href="https://bfd-introduce-ch.pages.dev/cards/amir.html" target="_blank" rel="noopener noreferrer">고정 링크 열기 ↗</a></div></div></div>
+</div></div><div class="controls"><button class="btn" id="flip" type="button" aria-pressed="false">앞·뒷면 뒤집기</button></div><button class="share-card" id="open-qr" type="button" aria-haspopup="dialog" aria-controls="qr-modal" aria-label="아미르 전자 명함 QR 코드 크게 보기"><img class="share-qr" src="qr/amir.svg" alt=""><span class="share-info"><strong>QR 크게 보기</strong><span class="share-caption">눌러서 명함 QR 코드를 크게 열기</span></span></button><a class="share-link" href="https://bfd-introduce-ch.pages.dev/cards/amir.html" target="_blank" rel="noopener noreferrer">고정 링크 열기 ↗</a></div>
 <div class="hero-copy"><div class="eyebrow">BFD · DIGITAL CARD</div><h2>한 장의 명함,<br>부원들의 이야기</h2><p>명함의 빈 곳이나 아래 버튼을 눌러 앞면과 뒷면을 바꿔 보세요.<br>아래로 내리면 BFD 부원들의 프로필이 이어집니다.</p></div>
 </section>
 <section class="members" id="members"><div class="members-head"><div><div class="eyebrow">MEET OUR MEMBER</div><h2>우리를 소개합니다</h2><p class="members-intro">BFD 부원 아미르의 자기소개와 활동 기록을 소개합니다.</p></div></div>
@@ -31,7 +50,7 @@
 <div class="profile-details"><article class="detail-card"><h3>🙋‍♂️ About Me</h3><div class="study-lines"><p>서울시 용산구 선린인터넷고등학교 재학중 🏫</p></div></article>
 <article class="detail-card"><h3>🏆 Awards</h3><p class="no-awards">수상 실적 없음</p></article>
 <article class="detail-card"><h3>📞 Contact</h3><div class="contact-lines"><div><span>Email</span><button type="button" class="copy-contact" data-copy="Osmonovamir82@gmail.com" aria-label="이메일 주소 복사">Osmonovamir82@gmail.com</button></div><div><span>Tel</span><button type="button" class="copy-contact" data-copy="010-8418-2627" aria-label="전화번호 복사">010-8418-2627</button></div><div><span>Insta</span><a href="https://www.instagram.com/playmirkaa/" target="_blank" rel="noreferrer">@playmirkaa</a></div></div></article></div></div></section>
-<footer class="end">© 2026 BFD All rights reserved</footer>
+<footer class="end">© 2026 BFD All rights reserved</footer><div class="qr-modal" id="qr-modal" hidden><div class="qr-backdrop" aria-hidden="true"></div><section class="qr-dialog" role="dialog" aria-modal="true" aria-labelledby="qr-modal-title" tabindex="-1"><button class="qr-close" id="close-qr" type="button" aria-label="QR 팝업 닫기">×</button><div class="eyebrow">BFD · DIGITAL CARD</div><h2 id="qr-modal-title">아미르 명함 QR</h2><img class="qr-large" src="qr/amir.svg" alt="아미르 전자 명함 QR 코드"><p>휴대폰 카메라로 스캔해 전자 명함을 열어 보세요.</p><a class="qr-fixed-link" href="https://bfd-introduce-ch.pages.dev/cards/amir.html" target="_blank" rel="noopener noreferrer">고정 링크 열기 ↗</a></section></div>
 <div class="toast" id="copyToast" role="status" aria-live="polite"></div></main>
 <script>
 (function(){
@@ -113,6 +132,36 @@
     clearTimeout(toastTimer);
     toastTimer=setTimeout(()=>toast.classList.remove('show'),1600);
   }));
+
+  const openQr=document.getElementById('open-qr');
+  const qrModal=document.getElementById('qr-modal');
+  const qrDialog=qrModal.querySelector('.qr-dialog');
+  const closeQr=document.getElementById('close-qr');
+  const qrBackdrop=qrModal.querySelector('.qr-backdrop');
+  function closeQrModal(){
+    if(qrModal.hidden) return;
+    qrModal.hidden=true;
+    document.body.style.overflow='';
+    openQr.focus();
+  }
+  openQr.addEventListener('click',()=>{
+    qrModal.hidden=false;
+    document.body.style.overflow='hidden';
+    closeQr.focus();
+  });
+  closeQr.addEventListener('click',closeQrModal);
+  qrBackdrop.addEventListener('click',closeQrModal);
+  document.addEventListener('keydown',event=>{
+    if(qrModal.hidden) return;
+    if(event.key==='Escape'){event.preventDefault();closeQrModal();return}
+    if(event.key==='Tab'){
+      const focusable=[closeQr,qrModal.querySelector('.qr-fixed-link')];
+      if(event.shiftKey&&document.activeElement===focusable[0]){event.preventDefault();focusable[1].focus()}
+      else if(!event.shiftKey&&document.activeElement===focusable[1]){event.preventDefault();focusable[0].focus()}
+    }
+  });
+  qrDialog.addEventListener('click',event=>event.stopPropagation());
+
 })();
 </script>
 </body>
